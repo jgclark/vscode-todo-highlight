@@ -4,6 +4,7 @@ To update to the latest version, please use VSCode's own Extensions user interfa
 ## 2.3.2 - 2026-12-09
 _Note: Package overrides only; no rebuild needed._
 - security: pin `minimatch@10` override to 11.0.1 (Dependabot #107 / GHSA-g3hv-75wg-m249).
+- security: bump `minimatch@10` override to 11.0.12 (Dependabot #108 / GHSA-c859-jr93-m5j4).
 
 ## 2.3.1 - 2026-10-26
 - security: bump `brace-expansion` overrides to 1.1.21 / 2.1.7 / 5.0.12 (GHSA-6j4f-fj2g-mc7p, GHSA-qhr7-859c-m2p7, GHSA-q2hr-2g5m-vwhr).

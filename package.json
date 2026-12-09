@@ -350,10 +350,12 @@
 		"Where used: 1.x via production minimatch@3 (shipped in the extension); 2.x via mocha (dev); 5.x via eslint/minimatch (dev)."
 	],
 	"_minimatchOverrideNotes": [
-		"Security pin for minimatch@10 used by eslint (Dependabot alert #107 / CVE-2026-118764 / GHSA-g3hv-75wg-m249).",
+		"Security pin for minimatch@10 used by eslint (Dependabot alerts #107 / CVE-2026-118764 / GHSA-g3hv-75wg-m249 and #108 / CVE-2026-140006 / GHSA-c859-jr93-m5j4).",
 		"#107: DoS via globparts amplification. Vulnerable: >=7.0.0 <11.0.1. Patched: 11.0.1.",
+		"#108: minimatch.escape() output can match more or less than the literal input. Vulnerable: >=7.4.0 <=11.0.7. Patched: 11.0.8.",
+		"Also covers GHSA-cf2h-pxjq-68xw (quadratic compile time in 11.0.0–11.0.6 mergeRows). Patched: 11.0.7.",
 		"Production still uses minimatch@3.1.5 (out of range). Mocha uses minimatch@5 (out of range).",
-		"Cannot leave eslint on minimatch@10: no 10.x backport. Override minimatch@10 → 11.0.1 (same Minimatch class / exports shape eslint expects).",
+		"Cannot leave eslint on minimatch@10: no 10.x backport. Override minimatch@10 → 11.0.12 (same Minimatch class / exports shape eslint expects).",
 		"Where used: eslint and @eslint/config-array (devDependency lint path only; not shipped in the VSIX)."
 	],
 	"_fastUriOverrideNotes": [
@@ -401,7 +403,7 @@
 		"diff": "5.2.2",
 		"fast-uri": "3.1.9",
 		"js-yaml": "4.3.2",
-		"minimatch@10": "11.0.1",
+		"minimatch@10": "11.0.12",
 		"serialize-javascript": "7.1.4"
 	}
 }
