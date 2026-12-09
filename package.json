@@ -9,7 +9,7 @@
 		"keyword",
 		"annotation"
 	],
-	"version": "2.3.1",
+	"version": "2.3.2",
 	"publisher": "jgclark",
 	"license": "MIT",
 	"icon": "assets/icon.png",
@@ -347,7 +347,14 @@
 		"GHSA-q2hr-2g5m-vwhr: Quadratic-time expansion of the `{a},b}` rewrite (CPU DoS). Patched: 1.1.21, 2.1.7, 5.0.12.",
 		"Pin to 1.1.21 / 2.1.7 / 5.0.12 to cover all six CVE/GHSA classes on the lines we use.",
 		"Cannot force brace-expansion@5 onto minimatch@3: v5 exports { expand } while minimatch@3 expects a default function. Brace globs would break at runtime.",
-		"Where used: 1.x via production minimatch@3 (shipped in the extension); 2.x via mocha (dev); 5.x via eslint/minimatch@10 (dev)."
+		"Where used: 1.x via production minimatch@3 (shipped in the extension); 2.x via mocha (dev); 5.x via eslint/minimatch (dev)."
+	],
+	"_minimatchOverrideNotes": [
+		"Security pin for minimatch@10 used by eslint (Dependabot alert #107 / CVE-2026-118764 / GHSA-g3hv-75wg-m249).",
+		"#107: DoS via globparts amplification. Vulnerable: >=7.0.0 <11.0.1. Patched: 11.0.1.",
+		"Production still uses minimatch@3.1.5 (out of range). Mocha uses minimatch@5 (out of range).",
+		"Cannot leave eslint on minimatch@10: no 10.x backport. Override minimatch@10 → 11.0.1 (same Minimatch class / exports shape eslint expects).",
+		"Where used: eslint and @eslint/config-array (devDependency lint path only; not shipped in the VSIX)."
 	],
 	"_fastUriOverrideNotes": [
 		"Security pin for fast-uri (Dependabot alerts #70 / CVE-2026-16221 / GHSA-v2hh-gcrm-f6hx and #85 / CVE-2026-76172 / GHSA-jqff-g426-hqxp, plus later npm audit GHSAs).",
@@ -394,6 +401,7 @@
 		"diff": "5.2.2",
 		"fast-uri": "3.1.9",
 		"js-yaml": "4.3.2",
+		"minimatch@10": "11.0.1",
 		"serialize-javascript": "7.1.4"
 	}
 }
